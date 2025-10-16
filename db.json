@@ -1,0 +1,72 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "email": "demo@taskboard.com",
+      "password": "password123",
+      "name": "Demo User"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Complete project documentation",
+      "description": "Write comprehensive documentation for the TaskBoard project including setup instructions and API reference",
+      "status": "pending",
+      "completed": false,
+      "createdAt": "2025-10-10T10:00:00Z",
+      "updatedAt": "2025-10-10T10:00:00Z"
+    },
+    {
+      "id": "3",
+      "title": "Fix bug in authentication flow",
+      "description": "Users are experiencing logout issues when tokens expire",
+      "status": "pending",
+      "completed": false,
+      "createdAt": "2025-10-12T08:00:00Z",
+      "updatedAt": "2025-10-16T20:41:14.795Z"
+    },
+    {
+      "id": "4",
+      "title": "Update dependencies",
+      "description": "Update all npm packages to their latest stable versions",
+      "status": "completed",
+      "completed": true,
+      "createdAt": "2025-10-13T16:20:00Z",
+      "updatedAt": "2025-10-14T11:45:00Z"
+    },
+    {
+      "id": "5",
+      "title": "Design new landing page",
+      "description": "Create mockups for the new landing page with improved UX",
+      "status": "completed",
+      "completed": true,
+      "createdAt": "2025-10-14T13:00:00Z",
+      "updatedAt": "2025-10-16T20:41:20.878Z"
+    },
+    {
+      "id": "0208",
+      "title": "I’m adding task",
+      "description": "Tasks are fully completed .",
+      "status": "pending",
+      "completed": false,
+      "createdAt": "2025-10-16T20:00:59.944Z",
+      "updatedAt": "2025-10-16T20:00:59.944Z"
+    },
+    {
+      "title": "Created new  from task board",
+      "description": "New design from task borad",
+      "updatedAt": "2025-10-16T20:04:46.354Z",
+      "id": "9315"
+    },
+    {
+      "id": "3634",
+      "title": "Simple task",
+      "description": "Simplete tasks",
+      "status": "pending",
+      "completed": false,
+      "createdAt": "2025-10-16T20:33:05.995Z",
+      "updatedAt": "2025-10-16T20:33:05.995Z"
+    }
+  ]
+}

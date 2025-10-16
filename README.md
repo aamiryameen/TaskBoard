@@ -1,97 +1,142 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# TaskBoard App
 
-# Getting Started
+## Quick Start Guide
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+Follow these steps to get TaskBoard up and running:
 
-## Step 1: Start Metro
+### 1. Install Dependencies
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
 
-To start the Metro dev server, run the following command from the root of your React Native project:
-
-```sh
-# Using npm
-npm start
-
-# OR using Yarn
-yarn start
+yarn or npm install
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+If you're on Mac and want to run on iOS:
+```bash
+cd ios && pod install && cd ..
 ```
 
-### iOS
+### 2. Start the Mock API Server
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+**IMPORTANT:** The API server must be running before you launch the app.
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+Open a new terminal window and run:
 
-```sh
-bundle install
+npm or yarn run api
 ```
 
-Then, and every time you update your native dependencies, run:
+Keep this terminal open. The server will run on http://localhost:3000
 
-```sh
-bundle exec pod install
+You should see output like:
+```
+JSON Server started on PORT :3000
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+### 3. Configure API URL for Physical Devices (Optional)
 
-```sh
-# Using npm
-npm run ios
+If you're testing on a physical device, update the API URL:
 
-# OR using Yarn
-yarn ios
+**File:** `src/services/api.ts`
+
+Replace:
+```typescript
+const API_BASE_URL = 'http://localhost:3000';
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+With your computer's local IP address:
+```typescript
+const API_BASE_URL = 'http://YOUR_LOCAL_IP:3000';
+```
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+For example:
+- **iOS Simulator:** Use `http://localhost:3000` (default)
+- **Android Emulator:** Use `http://10.0.2.2:3000`
+- **Physical Device:** Use `http://192.168.1.100:3000` (your actual IP)
 
-## Step 3: Modify your app
 
-Now that you have successfully run the app, let's make changes!
+```
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+### 5. Run the App
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+#### For iOS (Mac only):
+In a third terminal:
+```bash
+npm or yarn run ios
+```
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
 
-## Congratulations! :tada:
+#### For Android:
+Make sure you have an Android emulator running or a device connected, then:
+```bash
+npm or yarn run android
+```
 
-You've successfully run and modified your React Native App. :partying_face:
+## Testing the App
 
-### Now what?
+### Login
+Use these demo credentials:
+- **Email:** demo@taskboard.com
+- **Password:** password123
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+### Features to Test
 
-# Troubleshooting
+1. **Authentication**
+   - Try invalid credentials (should show error)
+   - Login with demo credentials
+   - Logout and login again (session should persist)
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+2. **Theme Toggle**
+   - Tap the moon/sun icon in the top right to switch themes
+   - Close and reopen the app (theme preference should persist)
 
-# Learn More
+3. **Task List**
+   - See the list of existing tasks
+   - Pull down to refresh
+   - Scroll to load more tasks (pagination)
+   - Tap on filter buttons (All, Pending, Completed)
 
-To learn more about React Native, take a look at the following resources:
+4. **Create Task**
+   - Tap "Add New Task" button
+   - Fill in title and description
+   - Try submitting with empty fields (should show validation errors)
+   - Create a valid task
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+5. **View Task Details**
+   - Tap on any task card
+   - View full task details
+   - Toggle completion status
+   - Note the timestamps
+
+6. **Edit Task**
+   - From task detail screen, tap "Edit"
+   - Modify the title or description
+   - Save changes
+
+7. **Delete Task**
+   - From task detail screen, tap "Delete"
+   - Confirm deletion
+   - Task should be removed from the list
+
+## Running Tests
+
+The project includes unit tests for components, validation logic, and API services.
+
+### Run all tests:
+```bash
+npm test
+```
+
+### Run tests in watch mode:
+```bash
+npm test -- --watch
+```
+
+### Run tests with coverage:
+```bash
+npm test -- --coverage
+```
+
+### Test Files:
+- `__tests__/components/Button.test.tsx` - Button press test
+
+#
+
